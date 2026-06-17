@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Registration System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Event Registration</h1>
+      <div id="status"></div>
+    </header>
+
+    <section class="auth-panel">
+      <div class="card auth-card">
+        <h2>Sign In</h2>
+        <form id="login-form">
+          <label>Email<input type="email" id="login-email" required /></label>
+          <label>Password<input type="password" id="login-password" required /></label>
+          <button type="submit">Login</button>
+        </form>
+      </div>
+      <div class="card auth-card">
+        <h2>Create Account</h2>
+        <form id="register-form">
+          <label>Name<input type="text" id="register-name" required /></label>
+          <label>Email<input type="email" id="register-email" required /></label>
+          <label>Password<input type="password" id="register-password" required /></label>
+          <label>Role
+            <select id="register-role">
+              <option value="user" selected>Attendee</option>
+              <option value="organizer">Organizer</option>
+            </select>
+          </label>
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="app-content" class="hidden">
+      <div class="top-bar">
+        <div>
+          <button id="btn-refresh">Refresh Events</button>
+          <button id="btn-logout">Logout</button>
+        </div>
+        <div id="user-info"></div>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <h2>Events</h2>
+          <ul id="event-list" class="item-list"></ul>
+        </div>
+
+        <div class="card">
+          <h2>My Registrations</h2>
+          <ul id="registration-list" class="item-list"></ul>
+        </div>
+      </div>
+
+      <div id="event-detail" class="card hidden">
+        <h2>Event Details</h2>
+        <div id="detail-content"></div>
+        <button id="btn-register" class="primary">Register for event</button>
+      </div>
+
+      <div id="organizer-panel" class="card hidden">
+        <h2>Create Event</h2>
+        <form id="create-event-form">
+          <label>Title<input type="text" id="event-title" required /></label>
+          <label>Description<textarea id="event-description" rows="4" required></textarea></label>
+          <label>Location<input type="text" id="event-location" required /></label>
+          <label>Date<input type="datetime-local" id="event-date" required /></label>
+          <label>Capacity<input type="number" id="event-capacity" min="1" value="100" required /></label>
+          <button type="submit">Create Event</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
